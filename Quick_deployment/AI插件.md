@@ -1,6 +1,6 @@
 # AI Agent 插件清单与重装恢复
 
-记录日期：2026-10-11。
+更新日期：2026-11-15。DSH 部分保留 2026-10-11 的历史记录，本轮未重新验证；Codex 部分分别列当前核对与旧快照。
 
 用于重装系统、重装 Agent 或换机器后恢复插件与工具配置。当前已整理 DeepSeek Harness 和 Codex，其他 Agent 的章节留空，后续直接补充。
 
@@ -8,7 +8,7 @@
 
 ## 1. DeepSeek Harness（DSH）
 
-来源：桌面 `我的DSH插件.md`。安装状态、MCP 工具数与握手结果沿用原清单记录；本次重新读取本机已安装包的清单，核对了 8 个原生插件的版本和仓库地址。
+历史来源：桌面 `我的DSH插件.md`。下文的 8 个原生插件、版本、MCP 数量与握手结果均为 2026-10-11 的核对记录；2026-11-15 未重新检查 DSH 的安装、启用或握手状态，不当作当前安装保证。
 
 ### 1.1 本机环境
 
@@ -161,11 +161,43 @@ npm install --global leantoken@0.1.28
 
 ## 2. Codex
 
+### 当前核对（2026-11-15）
+
+本轮只读核对 `~/.codex/config.toml` 的插件启用项、系统技能目录与当前会话能力清单。**显式启用配置项为 10 个**；配置数量不等于当前会话工具数量，也不证明每个插件已经通过运行测试。配置未指定各插件版本时，不从缓存目录中的最大版本号猜测实际加载版本。
+
+| 配置中的插件 ID | 配置状态 | 本次核对范围 |
+|---|---|---|
+| `browser@openai-bundled` | `enabled = true` | 配置已启用；不据此断言本会话提供浏览器操作工具。 |
+| `codex-app-tools@openai-bundled` | `enabled = true` | 应用管理、聊天与自动化等能力，具体操作依当前工具清单和授权。 |
+| `computer-use@openai-bundled` | `enabled = true` | 配置已启用，本会话列有桌面操作技能；未重新执行桌面控制。 |
+| `documents@openai-primary-runtime` | `enabled = true` | 文档技能在本会话可见，未运行渲染或功能测试。 |
+| `pdf@openai-primary-runtime` | `enabled = true` | PDF 技能在本会话可见，未执行本次文档之外的处理。 |
+| `presentations@openai-primary-runtime` | `enabled = true` | 演示文稿技能在本会话可见，未重新运行验证。 |
+| `spreadsheets@openai-primary-runtime` | `enabled = true` | 表格技能在本会话可见；实时 Excel 仍需连接会话。 |
+| `template-creator@openai-primary-runtime` | `enabled = true` | 模板技能在本会话可见，未重新运行验证。 |
+| `unified-computer-use@openai-bundled` | `enabled = true` | 配置已启用；不沿用旧会话必有 cua_repl 的结论。 |
+| `visualize@openai-bundled` | `enabled = true` | 这是配置中的 ID；本会话技能来自 openai-curated-remote，不混写为同一条安装记录。 |
+
+旧记录中的 `code-review@openai-bundled` 已不在当前显式配置中；不能据此断言其缓存已删除或所有其他会话都没有审查能力。
+
+本会话提供的文档、PDF、表格、演示文稿和模板技能路径属于 `26.1112.11217` 运行时；旧表中的 `26.1009.11318` 保留为历史记录。插件管理、Sites、Visualize 和 Work Pets 等会话技能以实际可用列表为准，不强行计入上面 10 个配置项。
+
+系统目录存在 `imagegen`、`openai-docs`、`review-agent`、`skill-creator`、`skill-installer` 五个目录；本会话列出的系统技能是其中四个，未列出 `review-agent`。**磁盘存在、配置启用和会话可用分别记录。**
+
+当前提供应用管理工具与 `node_repl` 命名空间；未在本轮启动或测试 MCP 服务。Shell 和 Git 支持哪些命令，不代表已经获得相应执行权限；提交、推送按[统一协作规范](../01_AI项目协作参考/02_提交与协作规范.md)执行。
+
+### 历史快照（2026-10-11）
+
+<details>
+<summary>展开旧插件版本、11 项配置和当时的会话能力</summary>
+
+以下内容中的“当前”“本会话”“已启用”均指 2026-10-11 的记录，不代表 2026-11-15 状态。保留作迁移对照，不照此认定新设备配置完成。
+
 记录环境：Windows 上的 Codex 桌面会话，核对日期为 2026-10-11。以下依据本机配置、插件清单文件和本会话可用能力整理；版本是本机快照。本次核对安装记录，未逐项重新运行插件。
 
 ### 本机配置中启用的插件（11 个）
 
-以下插件均在 `C:\Users\Guards\.codex\config.toml` 的 `[plugins."插件ID"]` 下记录了 `enabled = true`，并已核对本地 `.codex-plugin/plugin.json`。地址列提供官方使用或恢复入口；本机清单中部分仓库地址属于内部仓库，没有作为公开 GitHub 安装地址收录。
+以下插件均在 `~/.codex\config.toml` 的 `[plugins."插件ID"]` 下记录了 `enabled = true`，并已核对本地 `.codex-plugin/plugin.json`。地址列提供官方使用或恢复入口；本机清单中部分仓库地址属于内部仓库，没有作为公开 GitHub 安装地址收录。
 
 | 插件 ID | 本机版本 | 用途 | 地址与恢复说明 |
 | --- | --- | --- | --- |
@@ -195,7 +227,7 @@ npm install --global leantoken@0.1.28
 
 ### 系统 Skills
 
-以下 4 个技能在本会话可用，本地位于 `C:\Users\Guards\.codex\skills\.system\`，未记录独立版本。它们由系统提供；插件附带的 Skills 已按上方插件归类。
+以下 4 个技能在本会话可用，本地位于 `~/.codex\skills\.system\`，未记录独立版本。它们由系统提供；插件附带的 Skills 已按上方插件归类。
 
 | Skill | 用途 | 地址与恢复说明 |
 | --- | --- | --- |
@@ -216,14 +248,17 @@ npm install --global leantoken@0.1.28
 
 工程用途上，C/Python/JS/TS 的构建、测试和静态检查由项目工具链配合 Shell 执行；语言服务器、编译器和测试框架仍按项目安装。DSH 章节中的 Context7、Playwright、LeanToken 不代表已安装到 Codex。
 
+
+</details>
+
 ### 环境与恢复记录
 
 本机核对位置：
 
-- 配置：`C:\Users\Guards\.codex\config.toml`。
-- 插件缓存：`C:\Users\Guards\.codex\plugins\cache\<来源>\<插件>\<版本>\`。
+- 配置：`~/.codex\config.toml`。
+- 插件缓存：`~/.codex\plugins\cache\<来源>\<插件>\<版本>\`。
 - 插件清单：缓存目录中的 `.codex-plugin\plugin.json`。
-- 系统技能：`C:\Users\Guards\.codex\skills\.system\`。
+- 系统技能：`~/.codex\skills\.system\`。
 
 恢复步骤：
 
@@ -233,7 +268,7 @@ npm install --global leantoken@0.1.28
 4. 单独备份自己编写的 Skills。当前官方文档使用用户目录 `~/.agents/skills` 和项目目录 `.agents/skills` 发现自定义技能；本机 `.codex/skills/.system` 是系统技能位置。恢复到新版本时按其文档选择目录。[Skills 加载位置](https://learn.chatgpt.com/docs/build-skills)。
 5. 新开会话检查插件与技能是否出现；MCP 再核对服务能否启动、工具能否列出，并在实际项目中验证构建和测试命令。
 
-此处记录的是当前 Codex 环境，未新增安装插件或改动本机插件配置。
+2026-11-15 本轮仅更新文档；未安装、卸载、启用或禁用插件，也未改动 MCP 和 Skills 配置。
 
 ## 3. Claude Code
 

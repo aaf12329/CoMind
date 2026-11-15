@@ -80,7 +80,7 @@ CoMind/
 │       │   各章节保留代码、README、figs_pytorch/、figs_tensorflow/
 ├── 01_AI项目协作参考/                    规范的唯一出处
 │   ├── README.md                         索引（先看这里）
-│   ├── 00_子代理与效率.md                 ① 开工前：开几个 / 配额默认 3 / 报备模板
+│   ├── 00_子代理与效率.md                 ① 开工前：开几个 / 配额默认 3 / 申请模板
 │   ├── 01_编程规范/                       ② 写代码
 │   │   ├── 代码规范.md                   按语言跳转的入口
 │   │   ├── 工程架构规范.md
@@ -143,6 +143,8 @@ The two repositories were consolidated into their own subdirectories with their 
 2026-11-15：补入近期论文归档、图表提取、人工表转 CSV 和模型表筛选的方法；更新跨设备接手、断点与状态核验、执行归属和归档核对。结合可读取的相关对话补充服务下线与进程停止的接手教训，核验 GitHub 当前入口及历史项目归并链。不复制聊天记录、私有项目数据或个人配置，不把此次文档整理视为项目复现。
 
 Added reusable literature-data workflows and handoff checks, and verified repository entry points and consolidation paths. This documentation update does not import private datasets or revalidate project runtime behavior.
+
+同日维护核对：更新 Conda 环境与缓存路径、VS Code 扩展安装记录及 Codex 配置快照；部署导航跟随已确认的归并去向，画像中的研究方向与项目入口区分当前和历史。旧安装台账保留日期，本次未安装工具、修改本机配置或重新运行历史项目。
 
 ## 使用与维护约定 / Ground rules
 
