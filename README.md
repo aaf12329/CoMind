@@ -31,6 +31,8 @@ CoMind 保存四类东西：**个人笔记与学习实践**、**供 AI 使用的
 - **阅读文章或继续整理想法**：浏览器可打开 [HTML 文章目录](02_思考与写作/index.html)；原文与成稿配对见 [思考与写作](02_思考与写作/README.md)。12 篇文章分别保留 Markdown 和按各自语气排版的 HTML。
 - **重装系统或换电脑**：先读 [恢复流程](Quick_deployment/README.md)，再查 [相关网站](Quick_deployment/相关网站.md)、[VS Code 插件](Quick_deployment/VSCode插件清单.md) 和 [AI 插件](Quick_deployment/AI插件.md)。
 - **让 AI 接手工作**：AI 先读根目录 [`AGENTS.md`](AGENTS.md)，再进 [`01_AI项目协作参考/README.md`](01_AI项目协作参考/README.md)。
+- **整理论文与构建数据集**：查阅[提取、复核与建模](01_AI项目协作参考/04_资料检索/论文数据集_提取复核与建模.md)，区分实测图点、拟合参数、人工原表与模型输入。
+- **查项目搬到哪里了**：看[仓库入口与归并记录](仓库入口与归并记录.md)，不要把旧仓库 404、本机目录删除或项目改名混为同一件事。
 
 ## AI 导引 / References for AI
 
@@ -45,11 +47,14 @@ CoMind 保存四类东西：**个人笔记与学习实践**、**供 AI 使用的
 | GitHub 推送被邮箱隐私保护 GH007 拦截 | [02_提交与协作规范.md](01_AI项目协作参考/02_提交与协作规范.md) | §08.1：预防、未发布提交修复与推送验证 |
 | 所有 Agent、所有话题的信息上传边界与抽象建模 | [统一规则 §07](01_AI项目协作参考/02_提交与协作规范.md#07--仓库卫生) | 在向外传输材料前执行；输入法检查按同一出处办理 |
 | 接手或新建项目 | [03_项目接手手册_模板与写法.md](01_AI项目协作参考/03_项目接手手册_模板与写法.md) | 只写项目事实，标准只给指针 |
+| 多机续做、检查云端与本地是否一致 | [统一规则 §02.5](01_AI项目协作参考/02_提交与协作规范.md#025-多机接手工作区与同步核验) | 分别核对提交、工作区与断点，不把查看当作合并 |
 | 了解所有者背景与协作偏好 | [用户画像_协作偏好.md](01_AI项目协作参考/用户个人信息参考/用户画像_协作偏好.md) | 带【请过滤本文件】标记；分享、批量处理或生成公开材料时跳过整个文件 |
 | 学习与比较机器学习实现 | [Basic_Machine_Learning/README.md](00_个人笔记/Basic_Machine_Learning/README.md) | 子目录有章节说明、两套实现与配套参考图 |
 | 恢复开发环境、编辑器或 AI 工具 | [Quick_deployment/README.md](Quick_deployment/README.md) | 清单中的版本与本机路径是历史快照，恢复时按新机器调整 |
 | 配置 conda | [conda 路径注意事项](01_AI项目协作参考/01_编程规范/语言规范/Python/conda路径注意事项.md) | 仅使用 conda 时读取；环境以机器上实际状态为准 |
 | 调研 GitHub / 找论文 | [04_资料检索/](01_AI项目协作参考/04_资料检索/) | GitHub 限流与降级、学术来源核实与合法全文获取 |
+| 论文图表提取、人工表转 CSV、模型表筛选 | [论文数据集方法](01_AI项目协作参考/04_资料检索/论文数据集_提取复核与建模.md) | 状态分离、条件配对、缺失口径与按来源验证 |
+| 查远程仓库归并关系 | [仓库入口与归并记录](仓库入口与归并记录.md) | 已核验的日期快照，不把归档状态当运行验证 |
 
 本次迁入的思考类笔记与文章见 [02_思考与写作](02_思考与写作/README.md)；其他个人资料与环境配置总表仍以所有者指定的位置为准，不因归并自动收入或读取。
 
@@ -59,6 +64,7 @@ CoMind 保存四类东西：**个人笔记与学习实践**、**供 AI 使用的
 CoMind/
 ├── AGENTS.md                            AI 的唯一入口（红线 + 三步）
 ├── README.md                            本文件
+├── 仓库入口与归并记录.md                 当前公开入口、旧地址与归档去向
 ├── 00_个人笔记/
 │   ├── conda常用指令.md
 │   ├── 前端开发/                         前端学习资料与独立计数器示例（按本人指定读取）
@@ -83,7 +89,7 @@ CoMind/
 │   │   └── 专项规范/LLM_Agent项目规范.md
 │   ├── 02_提交与协作规范.md               ③ 提交：格式 + git 权限（版本唯一出处）
 │   ├── 03_项目接手手册_模板与写法.md
-│   ├── 04_资料检索/
+│   ├── 04_资料检索/                      检索、全文获取与论文数据集方法
 │   └── 用户个人信息参考/                 分享时遵守文件过滤标记
 ├── 02_思考与写作/                        原文与润色文章一一对应
 │   ├── README.md                         按主题阅读与配对索引
@@ -119,12 +125,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ./Create-Venv.ps1
 
 2026-10-18 起，以 [CoMind](https://github.com/aaf12329/CoMind) 为统一入口：
 
-| 原仓库 | 本库位置 | 归并时的源版本 |
-|---|---|---|
-| [Basic_Machine_Learning](https://github.com/aaf12329/Basic_Machine_Learning) | [00_个人笔记/Basic_Machine_Learning/](00_个人笔记/Basic_Machine_Learning/README.md) | `7cb9cb1` |
-| [Quick_deployment](https://github.com/aaf12329/Quick_deployment) | [Quick_deployment/](Quick_deployment/README.md) | `6bb8778` |
+| 原仓库 | 本库位置 | 归并时的源版本 | 旧入口现状（2026-11-15 核验） |
+|---|---|---|---|
+| `Basic_Machine_Learning` | [00_个人笔记/Basic_Machine_Learning/](00_个人笔记/Basic_Machine_Learning/README.md) | `7cb9cb1` | 404，使用本库入口 |
+| `Quick_deployment` | [Quick_deployment/](Quick_deployment/README.md) | `6bb8778` | 404，使用本库入口 |
 
-保留原项目的目录结构、学习代码、配套图文和提交历史。后续统一在本库对应目录维护；原仓库链接用于追溯来源。本次归并只更新资料组织、导航及运行入口说明，不把历史实验记录视为本次复现结果。
+保留原项目的目录结构、学习代码、配套图文和提交历史。后续统一在本库对应目录维护；来源版本通过本库 Git 历史追溯，失效的原仓库不再作为使用入口。本次归并只更新资料组织、导航及运行入口说明，不把历史实验记录视为本次复现结果。其他项目的最新归并去向见[仓库入口与归并记录](仓库入口与归并记录.md)。
 
 The two repositories were consolidated into their own subdirectories with their original Git histories preserved. CoMind is the main entry point for future maintenance. This consolidation does not represent a new reproduction of the recorded experiments.
 
@@ -133,6 +139,10 @@ The two repositories were consolidated into their own subdirectories with their 
 同日继续整理为 `seed/` 与 `articles/` 两个目录：三组同名原文与文章，归并重复 TXT，从原始草稿及既有口述补齐 seed；旧版本通过 Git 历史追溯。
 
 2026-10-25：将桌面四份 JS / React 资料与旧前端整合笔记比对，合并为 [前端学习资料](00_个人笔记/前端开发/README.md)。运行工具、基础语法、学习路线、CSS 与 React 按主题维护；JavaScript 临时草案只在规范目录保存一份，明确采用后适用。
+
+2026-11-15：补入近期论文归档、图表提取、人工表转 CSV 和模型表筛选的方法；更新跨设备接手、断点与状态核验、执行归属和归档核对。结合可读取的相关对话补充服务下线与进程停止的接手教训，核验 GitHub 当前入口及历史项目归并链。不复制聊天记录、私有项目数据或个人配置，不把此次文档整理视为项目复现。
+
+Added reusable literature-data workflows and handoff checks, and verified repository entry points and consolidation paths. This documentation update does not import private datasets or revalidate project runtime behavior.
 
 ## 使用与维护约定 / Ground rules
 
