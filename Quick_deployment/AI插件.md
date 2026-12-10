@@ -1,8 +1,8 @@
 # AI Agent 插件清单与重装恢复
 
-更新日期：2026-11-15。DSH 部分保留 2026-10-11 的历史记录，本轮未重新验证；Codex 部分分别列当前核对与旧快照。
+更新日期：2026-12-10。本轮核对 OpenCode 和 Google Antigravity 的本机版本与入口。DSH 插件和 Codex 配置仍以各节注明的核验日期为准。
 
-用于重装系统、重装 Agent 或换机器后恢复插件与工具配置。当前已整理 DeepSeek Harness 和 Codex，其他 Agent 的章节留空，后续直接补充。
+用于重装系统或换机器后恢复 DeepSeek Harness、Codex、OpenCode 和 Google Antigravity 的工具与配置。
 
 网站与软件入口见 [相关网站.md](相关网站.md)，编辑器扩展见 [VSCode插件清单.md](VSCode插件清单.md)。
 
@@ -296,24 +296,34 @@ npm install --global leantoken@0.1.28
 
 ## 5. OpenCode
 
-<!-- 留空。 -->
+### 5.1 Windows 本机快照
 
-| 插件 / 工具 | 地址 | 版本 | 用途 | 状态 / 恢复方式 |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+| 项目 | 核对结果 |
+| --- | --- |
+| CLI 2.5.1 | 启动入口 `D:\OpenCode\bin\opencode.cmd`，实际程序 `D:\OpenCode\runtime\opencode.exe`。 |
+| 配置与数据 | `.cmd` 将 CLI 的配置、数据、缓存和状态指向 `D:\OpenCode\profile` 下各自的子目录，临时目录指向 `D:\OpenCode\temp`。 |
+| 简体中文插件 | `opencode-i18n-v2@0.5.1`，配置在 `profile\config\opencode\cli.json` 的 `plugins` 数组，语言状态在 `profile\state\opencode\i18n-state.json`，值为 `zh-Hans`。 |
 
-### 环境与恢复记录
+### 5.2 恢复与验证
 
-<!-- 留空。 -->
+1. 从[官方发行页](https://opencode.ai/product)获取 CLI。沿用本机布局时，恢复 `bin\opencode.cmd` 和 `runtime\opencode.exe`，把 `D:\OpenCode\bin` 加入用户 `PATH`。迁移时按新盘符调整路径。
+2. 用本地备份恢复所需的 `profile` 配置、数据和状态。若只恢复中文界面，将插件条目并入 CLI 配置中的 `plugins` 数组，并恢复 `zh-Hans` 语言状态。插件为[社区 npm 包](https://www.npmjs.com/package/opencode-i18n-v2/v/0.5.1)，升级 OpenCode 后重新检查兼容性。
+3. 新开 PowerShell，运行 `Get-Command opencode` 和 `opencode --version`，确认命中正确入口。运行 `opencode` 后按 `Ctrl+P`，检查能否看到“切换模型”等中文菜单。部分界面仍会显示英文。
 
-## 6. 其他 Agent
+## 6. Google Antigravity
 
-<!-- 留空：可复制下表，按新的 Agent 名称新增章节。 -->
+| 项目 | 核对结果 |
+| --- | --- |
+| CLI 1.5.28 | `D:\Antigravity-CLI\agy.exe`，使用命令 `agy`。 |
+| 桌面版 2.39.0 | `D:\Antigravity\Antigravity.exe`，从桌面或开始菜单启动。 |
 
-| 插件 / 工具 | 地址 | 版本 | 用途 | 状态 / 恢复方式 |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+### 恢复与验证
 
-### 环境与恢复记录
+1. 从[官方下载页](https://antigravity.google/download/)选择 Windows 桌面版或 CLI。沿用本机 CLI 布局时，将官方 `agy.exe` 放到 `D:\Antigravity-CLI`，再运行以下命令注册用户 `PATH`。
 
-<!-- 留空。 -->
+   ```powershell
+   & 'D:\Antigravity-CLI\agy.exe' install --dir 'D:\Antigravity-CLI' --skip-aliases
+   ```
+
+2. 新开 PowerShell，运行 `Get-Command agy` 和 `agy --version`。登录后用 `agy models` 查看可用模型，用 `agy usage` 查看额度与重置时间。账号的套餐级别在订阅页确认。[额度命令文档](https://antigravity.google/docs/cli/commands/usage/)
+3. CLI 的用户配置仍位于 `$env:USERPROFILE\.gemini\antigravity-cli`。迁移时单独恢复所需配置并重新登录。该 Windows CLI 快照没有安装中文补丁。

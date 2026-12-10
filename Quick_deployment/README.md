@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | [相关网站.md](相关网站.md) | 软件与文档入口、运行环境、账号服务、项目资料和备份检查。 | 重装前检查备份，重装后按顺序恢复基础环境。 |
 | [VSCode插件清单.md](VSCode插件清单.md) | 已安装扩展的 ID、版本、用途和 PowerShell 批量恢复命令。 | 安装 VS Code 后恢复编辑器。 |
-| [AI插件.md](AI插件.md) | DeepSeek Harness 与 Codex 的插件、MCP、Skills、版本和恢复记录。 | 恢复 AI 编程工具；其他 Agent 的章节预留补充。 |
+| [AI插件.md](AI插件.md) | DeepSeek Harness、Codex、OpenCode 和 Google Antigravity 的环境与恢复记录。 | 恢复 AI 编程工具，核对 CLI 路径、插件和语言设置。 |
 
 ## 把工作环境带回来
 
